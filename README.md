@@ -177,6 +177,6 @@ Each row contains `city_name`, `k`, `cci`, `D_true_km`, `D_pull_km`, prediction 
 
 ## Notes
 
-- All scripts are designed to be run from the `journal_submission/` root directory.
 - City boundary GeoJSON files (used in step 2) are not included; source them from local government open-data portals or OpenStreetMap.
-- The `shapefiles/` folder contains pre-generated grid outputs ready for use in step 3.
+- The `shapefiles/` folder contains some pre-generated grid outputs ready for use in step 3.
+- sample_results folder include all generated results from Gemini-2.5-Flash, GPT-4o, and Qwen3-VL-8B, can be used for running `6_calculate_CCI.py`.

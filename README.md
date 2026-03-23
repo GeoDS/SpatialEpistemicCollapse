@@ -7,7 +7,7 @@ End-to-end pipeline for collecting Google Street View images across a city grid 
 ## Repository Structure
 
 ```
-journal_submission/
+Folder/
 ├── config.py                       # Put your API keys here
 ├── 1_bboxFinder.py                 # Extract bounding box from a state boundary
 ├── 2_rectangleGenerator.py         # Generate 1 km x 1 km grid over a city

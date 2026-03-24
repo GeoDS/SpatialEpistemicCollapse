@@ -222,7 +222,7 @@ CITY_MAPPING = {
     'chicago': 'Chicago',
     'denver': 'Denver',
     'el_paso': 'El_Paso', 'elpaso': 'El_Paso',
-    'juárez': 'Juarez', 'juarez': 'Juarez',
+    'juárez': 'Juarez', 'juarez': 'Juarez', 'Juárez': 'Juarez',
     'las_vegas': 'Las_Vegas', 'lasvegas': 'Las_Vegas',
     'los': 'LosAngeles', 'los_angeles': 'LosAngeles', 'losangeles': 'LosAngeles',
     'madison': 'Madison',
@@ -293,13 +293,28 @@ def extract_city_name_from_filename(filename):
     return None
 
 
+def _grid_box_stem_variants(city_name):
+    """
+    Normalized names may not match on-disk filenames (e.g. Juarez vs Juárez).
+    Return stems to try in order.
+    """
+    variants = [city_name]
+    if city_name == 'Juarez':
+        variants.append('Juárez')
+    elif city_name == 'Juárez':
+        variants.append('Juarez')
+    return variants
+
+
 def find_shapefile(city_name):
     """Find the grid-box shapefile for a given city."""
-    candidates = [
-        f"grid_boxes/{city_name}_boxes_intersecting.geojson",
-        f"gsv_{city_name}_bbox/{city_name}_boxes_intersecting.geojson",
-        f"shapefiles/{city_name}_boxes_intersectingWCount2.geojson",
-    ]
+    candidates = []
+    for stem in _grid_box_stem_variants(city_name):
+        candidates.extend([
+            f"grid_boxes/{stem}_boxes_intersecting.geojson",
+            f"gsv_{stem}_bbox/{stem}_boxes_intersecting.geojson",
+            f"shapefiles/{stem}_boxes_intersectingWCount2.geojson",
+        ])
     for path in candidates:
         if os.path.exists(path):
             return path

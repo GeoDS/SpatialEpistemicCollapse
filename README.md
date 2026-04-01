@@ -1,4 +1,4 @@
-# GeoGuessr Street View Pipeline
+# SEC Street View Image
 
 End-to-end pipeline for collecting Google Street View images across a city grid and evaluating LLM-based geographic location prediction using the Central Collapse Index (CCI).
 

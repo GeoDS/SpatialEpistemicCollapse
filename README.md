@@ -1,6 +1,6 @@
 # Spatial Epistemic Collapse: Quantifying Spatial Bias in Generative GeoAI Using Street View Imagery
 
-An End-to-end pipeline for collecting Google Street View images across a city grid and evaluating LLM-based geographic location prediction using the Central Collapse Index (CCI).
+An End-to-end pipeline for collecting Google Street View images across a city grid and evaluating the spatial biases in LLM-based geographic location prediction using the Central Collapse Index (CCI).
 
 ---
 

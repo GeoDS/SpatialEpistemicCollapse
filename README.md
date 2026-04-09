@@ -1,6 +1,19 @@
 # Spatial Epistemic Collapse: Quantifying Spatial Bias in Generative GeoAI Using Street View Imagery
 
-An End-to-end pipeline for collecting Google Street View images across a city grid and evaluating the spatial biases in LLM-based geographic location prediction using the Central Collapse Index (CCI).
+An end-to-end pipeline for collecting Google Street View images across a city grid and evaluating the spatial biases in VLM-based geographic location prediction using the Central Collapse Index (CCI).
+
+---
+
+## Reproducibility Notebooks
+
+All paper figures and tables can be reproduced directly from the provided sample data — no API keys or additional setup required.
+
+| Notebook | Reproduces | Output |
+|----------|-----------|--------|
+| [`figures.ipynb`](figures.ipynb) | Figures 5–12 | `results/figure*.png` |
+| [`tables.ipynb`](tables.ipynb) | Tables 2–6 · Supplementary Tables 1–2 | `results/table*.csv` |
+
+Data is pre-loaded in `sample_results/`, `grid_boxes/`, and `ACS_5-Year_Economic_Characteristics_DC_Census_Tract/`.
 
 ---
 
@@ -46,9 +59,9 @@ ollama pull qwen2.5-vl:7b
 Open **`config.py`** and fill in your credentials:
 
 ```python
-GOOGLE_MAPS_API_KEY   = "AIza..."   # Google Cloud Console -> Street View Static API
-GOOGLE_GEMINI_API_KEY = "AIza..."   # Google AI Studio -> aistudio.google.com/app/apikey
-OPENAI_API_KEY        = "sk-..."    # platform.openai.com/api-keys
+GOOGLE_MAPS_API_KEY   = ""   # Google Cloud Console -> Street View Static API
+GOOGLE_GEMINI_API_KEY = ""   # Google AI Studio -> aistudio.google.com/app/apikey
+OPENAI_API_KEY        = ""    # platform.openai.com/api-keys
 ```
 
 | Key | Used by |

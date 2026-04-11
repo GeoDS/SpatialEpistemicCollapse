@@ -6,7 +6,7 @@ An end-to-end pipeline for collecting Google Street View images across a city gr
 
 ## Reproducing Paper Results
 
-### Data Workflow Overview
+### Workflow Overview
 
 ```
 [Street View Images]

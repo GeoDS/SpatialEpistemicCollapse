@@ -4,7 +4,7 @@ An end-to-end pipeline for collecting Google Street View images across a city gr
 
 ---
 
-## Reproducibility Notebooks
+## Reproduce results by running the Notebooks
 
 All paper figures and tables can be reproduced directly from the provided sample data — no API keys or additional setup required.
 

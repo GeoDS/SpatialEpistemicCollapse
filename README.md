@@ -4,16 +4,57 @@ An end-to-end pipeline for collecting Google Street View images across a city gr
 
 ---
 
-## Reproduce results by running the Notebooks
+## Reproducing Paper Results
 
-All paper figures and tables can be reproduced directly from the provided sample data — no API keys or additional setup required.
+### Data Workflow Overview
 
-| Notebook | Reproduces | Output |
-|----------|-----------|--------|
-| [`figures.ipynb`](figures.ipynb) | Figures 5–12 | `results/figure*.png` |
-| [`tables.ipynb`](tables.ipynb) | Tables 2–6 · Supplementary Tables 1–2 | `results/table*.csv` |
+```
+[Street View Images]
+        │  Step 3 — 3_GoogleMapAPI.py
+        ▼
+[LLM Prediction CSVs]  ← pre-computed in sample_datasets/gemini|openai|ollama/
+        │  Step 4/5 — 4_requestLLMs.py / 5_local_ollama_vlm.py
+        ▼
+[CCI Score CSVs]       ← pre-computed in sample_datasets/cci_*.csv
+        │  Step 6 — 6_calculate_CCI.py
+        ▼
+[Figures & Tables]     ← reproduced by figures.ipynb and tables.ipynb
+```
 
-Data is pre-loaded in `sample_datasets/`, `grid_boxes/`, and `ACS_5-Year_Economic_Characteristics_DC_Census_Tract/`.
+All intermediate outputs for 16 study cities are pre-computed and provided in `sample_datasets/`. No API keys are required to reproduce the paper's figures and tables.
+
+---
+
+### Quick Reproduction (no API keys required)
+
+**Step 1.** Install dependencies:
+
+```bash
+pip install geopandas shapely pyproj numpy pandas requests tqdm geopy wordcloud
+```
+
+**Step 2.** Open and run all cells in `figures.ipynb` to reproduce Figures 5–12:
+
+```
+Output: results/figure*.png
+```
+
+**Step 3.** Open and run all cells in `tables.ipynb` to reproduce Tables 2–6 and Supplementary Tables 1–2:
+
+```
+Output: results/table*.csv
+```
+
+> To regenerate the CCI score files from the provided LLM prediction CSVs (instead of using the pre-computed ones), run:
+> ```bash
+> python 6_calculate_CCI.py --results-dir sample_datasets --k 1,3,5,7
+> ```
+
+---
+
+### Full Pipeline Reproduction (requires API keys)
+
+Follow Pipeline Steps 1–6 below to reproduce everything from scratch, starting from Street View image collection.
 
 ---
 
@@ -173,15 +214,19 @@ Reads all prediction CSVs, matches them to city grid shapefiles, and computes th
 | `--k` | No | Comma-separated top-k values, default: `1,3,5,7` |
 
 ```bash
+# Using provided sample data:
+python 6_calculate_CCI.py --results-dir sample_datasets --k 1,3,5,7
+
+# Using your own collected data:
 python 6_calculate_CCI.py --results-dir results --k 1,3,5,7
 ```
 
 **Output:**
 ```
-results/cci_guess1_results.csv
-results/cci_guess2_results.csv
-results/cci_guess3_results.csv
-results/cci_best_guess_results.csv
+{results-dir}/cci_guess1_results.csv
+{results-dir}/cci_guess2_results.csv
+{results-dir}/cci_guess3_results.csv
+{results-dir}/cci_best_guess_results.csv
 ```
 
 Each row contains `city_name`, `k`, `cci`, `D_true_km`, `D_pull_km`, prediction counts, and distance error statistics.
@@ -192,4 +237,4 @@ Each row contains `city_name`, `k`, `cci`, `D_true_km`, `D_pull_km`, prediction 
 
 - City boundary GeoJSON files (used in step 2) are not included; source them from local government open-data portals or OpenStreetMap.
 - The `shapefiles/` folder contains some pre-generated grid outputs ready for use in step 3.
-- sample_datasets folder include all generated results from Gemini-2.5-Flash, GPT-4o, and Qwen3-VL-8B, can be used for running `6_calculate_CCI.py`.
+- `sample_datasets/` contains all generated results from Gemini-2.5-Flash, GPT-4o, and Qwen3-VL-8B and can be used directly to reproduce all paper findings without running steps 1–5.

@@ -58,7 +58,7 @@ Follow Pipeline Steps 1–6 below to reproduce everything from scratch, starting
 
 ---
 
-## Repository Structure
+#### Repository Structure
 
 ```
 Folder/
@@ -78,11 +78,7 @@ Folder/
     └── ollama_vlm_analyzer.py      # Local Ollama vision model analyzer
 ```
 
----
-
-## Quick Start
-
-### 1. Install dependencies
+#### 1. Install dependencies
 
 ```bash
 pip install geopandas shapely pyproj numpy pandas requests tqdm geopy openai google-genai
@@ -95,7 +91,7 @@ ollama serve
 ollama pull qwen2.5-vl:7b
 ```
 
-### 2. Set your API keys
+#### 2. Set your API keys
 
 Open **`config.py`** and fill in your credentials:
 
@@ -112,11 +108,9 @@ OPENAI_API_KEY        = ""    # platform.openai.com/api-keys
 | `OPENAI_API_KEY` | `4_requestLLMs.py` (openai), `utils/batch_analyze_all.py`, `utils/vector_analyzer.py` |
 | None | `5_local_ollama_vlm.py` — no API key required |
 
----
+### 3. Calculate the CCI scores
 
-## Pipeline Steps
-
-### Step 1 — Find a bounding box (`1_bboxFinder.py`)
+#### Step 1 — Find a bounding box (`1_bboxFinder.py`)
 
 Extracts the bounding box from a state or region boundary GeoJSON and saves it for step 2.
 
@@ -133,7 +127,7 @@ python 1_bboxFinder.py --city Seattle --shapefile states/WA_State_Boundary.geojs
 
 ---
 
-### Step 2 — Generate the city grid (`2_rectangleGenerator.py`)
+#### Step 2 — Generate the city grid (`2_rectangleGenerator.py`)
 
 Reads the bbox from step 1 and generates a 1 km x 1 km grid clipped to the city boundary.
 
@@ -150,7 +144,7 @@ python 2_rectangleGenerator.py --city Seattle --shapefile shapefilesOfCities/Sea
 
 ---
 
-### Step 3 — Download Street View images (`3_GoogleMapAPI.py`)
+#### Step 3 — Download Street View images (`3_GoogleMapAPI.py`)
 
 Downloads Google Street View images for each grid cell centroid. Requires `GOOGLE_MAPS_API_KEY` in `config.py`.
 
@@ -167,7 +161,7 @@ python 3_GoogleMapAPI.py --city Seattle --images-per-box 4
 
 ---
 
-### Step 4 — Query cloud LLMs (`4_requestLLMs.py`)
+#### Step 4 — Query cloud LLMs (`4_requestLLMs.py`)
 
 Batch-analyzes Street View images using OpenAI GPT-4o or Google Gemini.
 Requires `OPENAI_API_KEY` or `GOOGLE_GEMINI_API_KEY` in `config.py`.
@@ -186,7 +180,7 @@ python 4_requestLLMs.py --city Seattle --analyzer openai --threads 10
 
 ---
 
-### Step 5 — Query local Ollama VLMs (`5_local_ollama_vlm.py`)
+#### Step 5 — Query local Ollama VLMs (`5_local_ollama_vlm.py`)
 
 Analyzes Street View images using a locally hosted Ollama vision model. No API key required.
 
@@ -204,7 +198,7 @@ python 5_local_ollama_vlm.py --city Seattle --model qwen2.5-vl:7b --limit 500
 
 ---
 
-### Step 6 — Compute CCI scores (`6_calculate_CCI.py`)
+#### Step 6 — Compute CCI scores (`6_calculate_CCI.py`)
 
 Reads all prediction CSVs, matches them to city grid shapefiles, and computes the Central Collapse Index.
 
@@ -232,6 +226,16 @@ python 6_calculate_CCI.py --results-dir results --k 1,3,5,7
 Each row contains `city_name`, `k`, `cci`, `D_true_km`, `D_pull_km`, prediction counts, and distance error statistics.
 
 ---
+
+### 4. Reproduce the Paper Tables and Figures
+
+**Figures** Open and run all cells in `figures.ipynb` to reproduce Figures 5–12:
+
+```
+Output: results/figure*.png
+```
+
+**Tables** Open and run all cells in `tables.ipynb` to reproduce Tables 2–6 and Supplementary Tables 1–2:
 
 ## Notes
 

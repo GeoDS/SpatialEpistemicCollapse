@@ -1,5 +1,0 @@
-file,subfolder,city_name,guess_type,k,D_true_km,D_pull_km,collapse_index,top_k_box_ids,num_true_coords,num_predicted_coords,num_valid_predictions,num_invalid_predictions,invalid_predictions_pct,num_boxes,mean_error_meters,median_error_meters
-seattle_temp_batch_analysis_results.csv,,Seattle,best_guess,1,10.01642469,5.330169794,0.467857049,[206],850,850,832,18,2.117647059,288,7057.170684,5606.025269
-seattle_temp_batch_analysis_results.csv,,Seattle,best_guess,3,10.01642469,3.68078175,0.632525391,"[206, 207, 196]",850,850,832,18,2.117647059,288,7057.170684,5606.025269
-seattle_temp_batch_analysis_results.csv,,Seattle,best_guess,5,10.01642469,2.002048946,0.800123397,"[206, 207, 196, 198, 130]",850,850,832,18,2.117647059,288,7057.170684,5606.025269
-seattle_temp_batch_analysis_results.csv,,Seattle,best_guess,7,10.01642469,1.6327232,0.83699541,"[206, 207, 196, 198, 130, 145, 226]",850,850,832,18,2.117647059,288,7057.170684,5606.025269

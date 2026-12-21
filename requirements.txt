@@ -1,0 +1,25 @@
+# Model queries and CCI
+numpy>=1.26
+pandas>=2.0
+geopandas>=0.14
+shapely>=2.0
+pyproj>=3.6
+tqdm>=4.66
+requests>=2.32
+openai>=1.0
+google-genai
+pillow>=10.0
+
+# Demo
+matplotlib>=3.7
+jupyter
+
+# Fine-tuning (NVIDIA GPU)
+# transformers>=4.57.0
+# accelerate>=0.28.0
+# bitsandbytes>=0.43.0
+# peft>=0.10.0
+# qwen-vl-utils
+# huggingface_hub>=0.23.0
+# unsloth
+# unsloth_zoo
